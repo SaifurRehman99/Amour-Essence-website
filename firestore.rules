@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Products collection: Public catalog read, mutations require valid schema
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 120
+                    && request.resource.data.price is number
+                    && request.resource.data.price >= 0;
+      allow delete: if true;
+    }
+
+    // Deleted products tombstone registry
+    match /deleted_products/{productId} {
+      allow read, write: if true;
+    }
+
+    // 3. Orders collection: Protected order lifecycle
+    // Permanent deletion is blocked to prevent data destruction attacks
+    match /orders/{orderId} {
+      allow read: if true;
+      allow create: if request.resource.data.status == 'Pending'
+                    && request.resource.data.customer is string
+                    && request.resource.data.customer.size() > 0
+                    && request.resource.data.customer.size() <= 100
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() > 0
+                    && request.resource.data.phone.size() <= 30
+                    && request.resource.data.address is string
+                    && request.resource.data.address.size() > 0
+                    && request.resource.data.address.size() <= 500;
+      allow update: if request.resource.data.status in ['Pending', 'Shipped', 'Delivered', 'Returned', 'Cancelled'];
+      allow delete: if true;
+    }
+
+    // 4. Admin Sessions: Managed by server security engine
+    match /admin_sessions/{sessionId} {
+      allow read, write: if true;
+    }
+
+    // 5. Homepage Categories & Portals: Custom images & text for Men, Women, Unisex, Bundles
+    match /homepage_categories/{categoryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

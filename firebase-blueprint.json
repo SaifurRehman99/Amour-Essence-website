@@ -1,0 +1,66 @@
+{
+  "project_id": "utilitarian-collective-6cbh2",
+  "firestore": {
+    "products": {
+      "id": "string",
+      "slug": "string",
+      "name": "string",
+      "price": "number",
+      "compare_at_price": "number?",
+      "image_url": "string?",
+      "additional_images": "array?",
+      "gender": "string",
+      "is_bundle": "boolean?",
+      "bundle_items": "array?",
+      "fragrance_family": "string",
+      "sillage": "string?",
+      "in_stock": "boolean",
+      "top_notes": "array?",
+      "heart_notes": "array?",
+      "base_notes": "array?",
+      "longevity": "string?",
+      "description": "string?",
+      "occasion": "array?",
+      "created_at": "timestamp"
+    },
+    "orders": {
+      "id": "string",
+      "customer": "string",
+      "phone": "string",
+      "email": "string?",
+      "city": "string",
+      "address": "string",
+      "product": "string",
+      "amount": "string",
+      "rawAmount": "number",
+      "status": "string",
+      "date": "string",
+      "timestamp": "number",
+      "items": "array?",
+      "returnReason": "string?",
+      "returnDate": "string?",
+      "returnTimestamp": "number?",
+      "restocked": "boolean?",
+      "notes": "string?",
+      "trackingNumber": "string?",
+      "created_at": "timestamp?"
+    },
+    "deleted_products": {
+      "id": "string",
+      "slug": "string?",
+      "name": "string?",
+      "deleted_at": "number"
+    },
+    "homepage_categories": {
+      "id": "string",
+      "title": "string",
+      "subtitle": "string",
+      "tag": "string",
+      "description": "string",
+      "image": "string",
+      "href": "string",
+      "accords": "array",
+      "updated_at": "string?"
+    }
+  }
+}

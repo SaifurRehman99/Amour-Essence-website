@@ -1,0 +1,6 @@
+{
+  "name": "Amour Essence",
+  "description": "Luxury fragrance e-commerce platform featuring high-concentration artisanal flacons, animated liquid silk aesthetic, curated signature scents, and AI perfume advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

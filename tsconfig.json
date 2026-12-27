@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "next/link": [
+        "./lib/shims/next-link.tsx"
+      ],
+      "next/navigation": [
+        "./lib/shims/next-navigation.tsx"
+      ],
+      "next/font/google": [
+        "./lib/shims/next-font.ts"
+      ],
+      "next/image": [
+        "./lib/shims/next-image.tsx"
+      ],
+      "next": [
+        "./lib/shims/next-types.ts"
+      ],
+      "next/server": [
+        "./lib/shims/next-server.ts"
+      ],
+      "ai/react": [
+        "./lib/shims/ai-react.ts"
+      ]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  }
+}
